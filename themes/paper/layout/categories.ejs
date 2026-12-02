@@ -1,0 +1,24 @@
+<%
+  var cats = site.categories.toArray().sort(function (a, b) { return b.posts.length - a.posts.length; });
+  var max = cats.length ? cats[0].posts.length : 1;
+%>
+<header class="page-head">
+  <p class="page-kicker">分类</p>
+  <h1>分类</h1>
+  <p><%= cats.length %> 个分类，按篇数从多到少排。</p>
+</header>
+
+<% if (!cats.length) { %>
+<p class="empty">还没有分类。</p>
+<% } %>
+<ul class="tax-list">
+<% cats.forEach(function (cat) { %>
+  <li>
+    <a href="<%- url_for(cat.path) %>">
+      <span class="tax-name"><%= cat.name %></span>
+      <span class="tax-bar" aria-hidden="true"><i style="width:<%= Math.max(4, Math.round(cat.posts.length / max * 100)) %>%"></i></span>
+      <span class="tax-num"><%= cat.posts.length %></span>
+    </a>
+  </li>
+<% }); %>
+</ul>

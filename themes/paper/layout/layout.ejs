@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+  <%- partial('_partial/head') %>
+</head>
+<body class="page-<%= page.layout || 'index' %>">
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__wash"></div>
+    <div class="backdrop__flow"></div>
+  </div>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+<% if (page.layout === 'post') { %>
+  <div class="progress" data-progress aria-hidden="true"><span></span></div>
+<% } %>
+
+  <%- partial('_partial/rail') %>
+  <main class="main" id="main">
+    <div class="shell">
+      <%- body %>
+      <%- partial('_partial/footer') %>
+    </div>
+  </main>
+  <% if (page.layout === 'post' && theme.toc && theme.toc.enable) { %>
+    <%- partial('_partial/toc') %>
+  <% } %>
+
+  <dialog class="lightbox" data-lightbox aria-label="图片预览">
+    <img alt="" data-lightbox-img>
+  </dialog>
+
+  <script src="<%- url_for('/js/app.js') %>" defer></script>
+</body>
+</html>

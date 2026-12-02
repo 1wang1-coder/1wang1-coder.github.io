@@ -1,0 +1,39 @@
+<%
+  var list = posts && posts.toArray ? posts.toArray() : (posts || []);
+%>
+<div class="stream">
+<% list.forEach(function (post) { %>
+  <article class="row">
+    <a class="row-link" href="<%- url_for(post.path) %>">
+      <time class="row-date" datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+      <div class="row-main">
+        <h3 class="row-title"><%= post.title %></h3>
+<%   var text = post.description
+       ? post.description
+       : excerpt_text(post.excerpt || post.content, 96); %>
+<%   if (text) { %>
+        <p class="row-desc"><%= text %></p>
+<%   } %>
+        <p class="row-meta">
+<%
+     var cat = post.categories && post.categories.length ? post.categories.first().name : '未分类';
+%>
+          <span class="row-cat"><%= cat %></span>
+          <span class="row-dot">·</span>
+          <span><%= reading_time(post.content) %></span>
+<%   if (post.tags && post.tags.length) { %>
+<%     post.tags.forEach(function (tag) { %>
+          <span class="row-tag">#<%= tag.name %></span>
+<%     }); %>
+<%   } %>
+        </p>
+      </div>
+<%   if (post.cover) { %>
+      <span class="row-thumb" aria-hidden="true">
+        <img src="<%- url_for(post.cover) %>" alt="" loading="lazy" width="132" height="88">
+      </span>
+<%   } %>
+    </a>
+  </article>
+<% }); %>
+</div>

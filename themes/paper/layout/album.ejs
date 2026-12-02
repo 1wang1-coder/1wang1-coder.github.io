@@ -1,0 +1,31 @@
+<%
+  var albums = site.data.albums || [];
+%>
+<header class="page-head">
+  <p class="page-kicker">相册</p>
+  <h1>相册</h1>
+  <p><%= albums.length %> 个相册。</p>
+</header>
+
+<% if (!albums.length) { %>
+<p class="empty">还没有相册。照片按组放进来，比按时间堆着好看。</p>
+<% } %>
+<div class="album-grid">
+<% albums.forEach(function (album) { %>
+<%
+    var total = album.groups.reduce(function (n, g) { return n + g.photos.length; }, 0);
+%>
+  <a class="album-card" href="<%- url_for('/album/' + album.slug + '/') %>">
+    <span class="album-thumb">
+      <img src="<%- url_for(album.cover) %>" alt="" loading="lazy" width="640" height="420">
+    </span>
+    <span class="album-body">
+      <strong><%= album.title %></strong>
+<%   if (album.desc) { %>
+      <span class="album-desc"><%= album.desc %></span>
+<%   } %>
+      <span class="album-num"><%= total %> 张 · <%= album.groups.length %> 组</span>
+    </span>
+  </a>
+<% }); %>
+</div>

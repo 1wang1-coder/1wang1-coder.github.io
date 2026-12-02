@@ -1,0 +1,31 @@
+<%
+  var notes = (site.data.essays || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+%>
+<header class="page-head">
+  <p class="page-kicker">短记</p>
+  <h1>短记</h1>
+  <p><%= notes.length %> 条，从新到旧。</p>
+</header>
+
+<% if (!notes.length) { %>
+<p class="empty">还没有短记。那些不够一篇文章、又不想丢掉的话，可以放这里。</p>
+<% } %>
+<ol class="notes">
+<% notes.forEach(function (note) { %>
+  <li class="note">
+    <time class="note-date" datetime="<%= note.date %>"><%= note.date %></time>
+    <div class="note-body">
+      <p><%= note.text %></p>
+<%   if (note.images && note.images.length) { %>
+      <div class="note-imgs">
+<%     note.images.forEach(function (img) { %>
+        <a href="<%- url_for(img) %>" target="_blank" rel="noopener noreferrer">
+          <img src="<%- url_for(img) %>" alt="" loading="lazy" width="320" height="240">
+        </a>
+<%     }); %>
+      </div>
+<%   } %>
+    </div>
+  </li>
+<% }); %>
+</ol>

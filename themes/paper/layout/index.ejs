@@ -1,0 +1,76 @@
+<%
+  var latest = null;
+  site.posts.forEach(function (post) {
+    if (!latest || post.date.valueOf() > latest.date.valueOf()) latest = post;
+  });
+  var essays = (site.data.essays || []).slice(0, theme.home_essay_count || 3);
+  var albums = site.data.albums || [];
+%>
+<header class="intro">
+  <h1 class="intro-title"><%= config.title %></h1>
+  <p class="intro-note"><%= config.subtitle || config.description %></p>
+  <p class="intro-meta">
+    <span>共 <%= site.posts.length %> 篇</span>
+<% if (latest) { %>
+    <span class="dot">·</span>
+    <span>最近更新 <time datetime="<%= date_xml(latest.updated || latest.date) %>"><%= date(latest.updated || latest.date, 'YYYY-MM-DD') %></time></span>
+<% } %>
+  </p>
+</header>
+
+<div class="sec-head">
+  <h2 class="sec-title">最新文章</h2>
+  <a class="sec-more" href="<%- url_for('/archives/') %>">全部 →</a>
+</div>
+
+<% if (page.posts.length) { %>
+<%- partial('_partial/stream', { posts: page.posts }) %>
+<%- partial('_partial/pager') %>
+<% } else { %>
+<p class="empty">
+  这里还空着。第一篇写下来之后，它会出现在这里。
+</p>
+<% } %>
+
+<% if (essays.length) { %>
+<div class="sec-head">
+  <h2 class="sec-title">短记</h2>
+  <a class="sec-more" href="<%- url_for('/essay/') %>">全部短记</a>
+</div>
+<ul class="note-mini">
+<% essays.forEach(function (note) { %>
+  <li>
+    <time datetime="<%= note.date %>"><%= note.date %></time>
+    <span><%= note.text %></span>
+  </li>
+<% }); %>
+</ul>
+<% } %>
+
+<% if (albums.length) { %>
+<div class="sec-head">
+  <h2 class="sec-title">相册</h2>
+  <a class="sec-more" href="<%- url_for('/album/') %>">全部相册</a>
+</div>
+<div class="album-strip">
+<% albums.slice(0, 4).forEach(function (album) { %>
+  <a class="album-card" href="<%- url_for('/album/' + album.slug + '/') %>">
+    <span class="album-thumb"><img src="<%- url_for(album.cover) %>" alt="" loading="lazy" width="320" height="220"></span>
+    <span class="album-name"><%= album.title %></span>
+    <span class="album-num"><%= album.groups.reduce(function (n, g) { return n + g.photos.length; }, 0) %> 张</span>
+  </a>
+<% }); %>
+</div>
+<% } %>
+
+<div class="sec-head">
+  <h2 class="sec-title">四处看看</h2>
+</div>
+<div class="shortcuts">
+  <a href="<%- url_for('/archives/') %>"><strong>归档</strong><span>按时间往回翻</span></a>
+  <a href="<%- url_for('/categories/') %>"><strong>分类</strong><span>按话题归堆</span></a>
+  <a href="<%- url_for('/tags/') %>"><strong>标签</strong><span>散落的词</span></a>
+  <a href="<%- url_for('/album/') %>"><strong>相册</strong><span>拍下来的画面</span></a>
+  <a href="<%- url_for('/link/') %>"><strong>友链</strong><span>常去的地方</span></a>
+  <a href="<%- url_for('/search/') %>"><strong>搜索</strong><span>找一篇文章</span></a>
+</div>

@@ -1,0 +1,11 @@
+<ul class="year-list">
+<% posts.forEach(function (post) { %>
+  <li>
+    <a href="<%- url_for(post.path) %>">
+      <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'MM-DD') %></time>
+      <span class="year-name"><%= post.title %></span>
+      <span class="year-cat"><%= post.categories && post.categories.length ? post.categories.first().name : '未分类' %></span>
+    </a>
+  </li>
+<% }); %>
+</ul>

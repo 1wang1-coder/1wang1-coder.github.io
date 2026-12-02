@@ -1,0 +1,10 @@
+<header class="page-head">
+  <p class="page-kicker">分类</p>
+  <h1><%= page.category %></h1>
+  <p><%= page.posts.total || page.posts.length %> 篇</p>
+</header>
+
+<%- partial('_partial/stream', { posts: page.posts }) %>
+<%- partial('_partial/pager') %>
+
+<p class="back-link"><a href="<%- url_for('/categories/') %>">← 全部分类</a></p>

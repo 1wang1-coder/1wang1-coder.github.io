@@ -1,0 +1,13 @@
+<footer class="foot">
+  <p>
+    <span>© <%= theme.footer.since %>–<%= date(new Date(), 'YYYY') %> <%= config.author %></span>
+<% if (theme.footer.powered) { %>
+    <span class="foot-sep">·</span>
+    <span>Hexo &amp; GitHub Pages</span>
+<% } %>
+<% if (theme.footer.icp) { %>
+    <span class="foot-sep">·</span>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"><%= theme.footer.icp %></a>
+<% } %>
+  </p>
+</footer>

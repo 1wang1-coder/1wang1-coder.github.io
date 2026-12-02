@@ -1,0 +1,23 @@
+<header class="page-head">
+  <p class="page-kicker">搜索</p>
+  <h1>搜索</h1>
+  <p>想起什么词，敲进去就是。</p>
+</header>
+
+<div class="search-box">
+  <input id="search-input" class="search-input" type="search" autocomplete="off" spellcheck="false"
+         placeholder="搜标题、正文、标签…" aria-label="搜索文章">
+  <span class="search-status" id="search-status" aria-live="polite"></span>
+</div>
+
+<div id="search-results" class="search-results"></div>
+
+<template id="search-item-tpl">
+  <a class="search-item" href="#">
+    <span class="search-item-title"></span>
+    <span class="search-item-desc"></span>
+    <span class="search-item-meta"></span>
+  </a>
+</template>
+
+<span id="search-index" data-url="<%- url_for('/search.xml') %>" data-root="<%- url_for('/') %>" hidden></span>

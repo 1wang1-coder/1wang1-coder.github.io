@@ -1,0 +1,19 @@
+<%
+  var tags = site.tags.toArray().sort(function (a, b) { return b.posts.length - a.posts.length; });
+%>
+<header class="page-head">
+  <p class="page-kicker">标签</p>
+  <h1>标签</h1>
+  <p><%= tags.length %> 个标签。</p>
+</header>
+
+<% if (!tags.length) { %>
+<p class="empty">还没有标签。</p>
+<% } %>
+<ul class="tag-cloud">
+<% tags.forEach(function (tag) { %>
+  <li>
+    <a href="<%- url_for(tag.path) %>">#<%= tag.name %><span><%= tag.posts.length %></span></a>
+  </li>
+<% }); %>
+</ul>

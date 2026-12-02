@@ -1,0 +1,38 @@
+<%
+  var groups = site.data.links || [];
+  var total = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
+%>
+<header class="page-head">
+  <p class="page-kicker">友链</p>
+  <h1>友链</h1>
+  <p><%= total %> 个常去的地方。</p>
+</header>
+
+<% if (!groups.length) { %>
+<p class="empty">还没有友链。看到写得好的地方，顺手记在这里。</p>
+<% } %>
+<div class="link-groups">
+<% groups.forEach(function (group) { %>
+  <section class="link-group">
+    <h2 class="link-group-title"><%= group.group %><% if (group.desc) { %><span><%= group.desc %></span><% } %></h2>
+    <ul class="link-list">
+<%   group.items.forEach(function (item) { %>
+      <li>
+        <a href="<%= item.url %>" target="_blank" rel="noopener noreferrer">
+          <span class="link-avatar"><img src="<%- url_for(item.avatar || '/img/avatar.svg') %>" alt="" loading="lazy" width="40" height="40"></span>
+          <span class="link-main">
+            <strong><%= item.title %></strong>
+            <span><%= item.desc %></span>
+          </span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+<%   }); %>
+    </ul>
+  </section>
+<% }); %>
+</div>
+
+<div class="prose">
+  <%- page.content %>
+</div>

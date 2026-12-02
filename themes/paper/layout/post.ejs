@@ -1,0 +1,61 @@
+<%
+  var cat = page.categories && page.categories.length ? page.categories.first() : null;
+  var updatedLater = page.updated && (page.updated.valueOf() - page.date.valueOf()) > 60000;
+%>
+<article class="post">
+  <header class="post-head">
+<% if (cat) { %>
+    <a class="post-kicker" href="<%- url_for(cat.path) %>"><%= cat.name %></a>
+<% } %>
+    <h1 class="post-title"><%= page.title %></h1>
+<% if (page.description) { %>
+    <p class="post-lead"><%= page.description %></p>
+<% } %>
+    <div class="post-meta">
+      <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
+<% if (updatedLater) { %>
+      <span class="post-updated">更新于 <time datetime="<%= date_xml(page.updated) %>"><%= date(page.updated, 'YYYY-MM-DD') %></time></span>
+<% } %>
+      <span><%= word_count(page.content) %> 字</span>
+      <span><%= reading_time(page.content) %></span>
+    </div>
+<% if (page.tags && page.tags.length) { %>
+    <div class="post-tags">
+<%   page.tags.forEach(function (tag) { %>
+      <a href="<%- url_for(tag.path) %>">#<%= tag.name %></a>
+<%   }); %>
+    </div>
+<% } %>
+  </header>
+
+<% if (page.cover) { %>
+  <figure class="post-cover">
+    <img src="<%- url_for(page.cover) %>" alt="<%= page.title %>" width="1280" height="720">
+  </figure>
+<% } %>
+
+  <div class="prose" id="article-content">
+    <%- page.content %>
+  </div>
+
+  <p class="post-end" aria-hidden="true">· 完 ·</p>
+
+  <nav class="post-nav" aria-label="相邻文章">
+<% if (page.prev) { %>
+    <a class="post-nav-item" href="<%- url_for(page.prev.path) %>" rel="prev">
+      <span class="post-nav-label">← 上一篇</span>
+      <strong><%= page.prev.title %></strong>
+    </a>
+<% } else { %>
+    <span class="post-nav-item is-off"></span>
+<% } %>
+<% if (page.next) { %>
+    <a class="post-nav-item is-next" href="<%- url_for(page.next.path) %>" rel="next">
+      <span class="post-nav-label">下一篇 →</span>
+      <strong><%= page.next.title %></strong>
+    </a>
+<% } %>
+  </nav>
+
+  <%- partial('_partial/comments') %>
+</article>

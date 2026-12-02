@@ -1,0 +1,54 @@
+<%
+  var essays = site.data.essays || [];
+  var albums = site.data.albums || [];
+  var counts = {
+    posts: site.posts.length,
+    categories: site.categories.length,
+    tags: site.tags.length,
+    essays: essays.length,
+    albums: albums.length
+  };
+  var nav = theme.nav || [];
+%>
+<header class="rail" data-rail>
+  <div class="rail-top">
+    <a class="brand" href="<%- url_for('/') %>">
+      <span class="brand-text">
+        <strong><%= theme.brand.name %></strong>
+        <em><%= theme.brand.note %></em>
+      </span>
+    </a>
+    <button class="rail-toggle" type="button" data-rail-toggle aria-expanded="false" aria-controls="rail-drawer">
+      <span class="rail-toggle-bars" aria-hidden="true"></span>
+      菜单
+    </button>
+  </div>
+
+  <div class="rail-drawer" id="rail-drawer">
+    <nav class="rail-nav" aria-label="主导航">
+<% nav.forEach(function (item) { %>
+      <a class="nav-item<%- is_current(item.path) ? ' is-on' : '' %>" href="<%- url_for(item.path) %>">
+        <span><%= item.label %></span>
+<%   if (item.count && counts[item.count]) { %>
+        <span class="nav-count"><%= counts[item.count] %></span>
+<%   } %>
+      </a>
+<% }); %>
+    </nav>
+
+<% if (theme.jump && theme.jump.enable) { %>
+    <form class="jump" data-jump action="<%- url_for('/') %>" method="get">
+      <label class="jump-label" for="jump-input">直达</label>
+      <input id="jump-input" class="jump-input" type="text" name="path" autocomplete="off" spellcheck="false"
+             placeholder="<%= theme.jump.placeholder %>" aria-label="输入站内路径并回车跳转">
+    </form>
+<% } %>
+
+    <div class="rail-foot">
+<% if (site.posts.length) { %>
+      <a class="rail-link" href="<%- url_for('/atom.xml') %>">RSS</a>
+<% } %>
+      <a class="rail-link" href="<%- url_for('/sitemap.xml') %>">Sitemap</a>
+    </div>
+  </div>
+</header>

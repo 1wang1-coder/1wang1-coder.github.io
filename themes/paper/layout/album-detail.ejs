@@ -1,0 +1,35 @@
+<%
+  var album = page.album;
+  var total = album.groups.reduce(function (n, g) { return n + g.photos.length; }, 0);
+%>
+<header class="page-head">
+  <p class="page-kicker">相册</p>
+  <h1><%= album.title %></h1>
+  <p><%= album.desc %> · 共 <%= total %> 张</p>
+</header>
+
+<div class="album-detail">
+<% album.groups.forEach(function (group) { %>
+  <section class="album-group">
+    <div class="album-group-head">
+      <h2><%= group.title %></h2>
+      <p class="album-group-meta">
+        <time datetime="<%= group.date %>"><%= group.date %></time>
+<%   if (group.place) { %>
+        <span class="dot">·</span>
+        <span><%= group.place %></span>
+<%   } %>
+      </p>
+    </div>
+    <div class="photo-grid">
+<%   group.photos.forEach(function (photo) { %>
+      <a class="photo" href="<%- url_for(photo) %>" target="_blank" rel="noopener noreferrer">
+        <img src="<%- url_for(photo) %>" alt="<%= group.title %>" loading="lazy" width="480" height="480">
+      </a>
+<%   }); %>
+    </div>
+  </section>
+<% }); %>
+</div>
+
+<p class="back-link"><a href="<%- url_for('/album/') %>">← 全部相册</a></p>

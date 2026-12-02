@@ -1,0 +1,15 @@
+# 相册：每一项会由 scripts/album-generator.js 生成 /album/<slug>/ 页面
+#
+# 格式：
+#   - slug: my-album          # 必填，URL 片段
+#     title: 相册名            # 必填
+#     desc: 一句说明            # 可选
+#     cover: /images/cover.jpg
+#     groups:
+#       - date: "2026-01-01"
+#         place: 拍摄地
+#         title: 这一组的标题
+#         photos:
+#           - /images/1.jpg
+#
+# 图片放在 source/images/ 下，引用路径就是 /images/xxx.jpg。

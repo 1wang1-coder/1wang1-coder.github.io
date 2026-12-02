@@ -1,0 +1,116 @@
+# ---------------------------------------------------------------
+# 站点配置
+# 部署到 GitHub Pages 时，只需要改 url 和 root 两项：
+#   用户主页仓库  username.github.io        -> url: https://username.github.io  root: /
+#   项目仓库      username.github.io/blog   -> url: https://username.github.io/blog  root: /blog/
+# ---------------------------------------------------------------
+title: "O_o"
+subtitle: "( ˘ω˘ )"
+description: 写技术，也写日常；偶尔记几件小事。
+keywords: 博客,技术,笔记,随笔
+author: Your Name
+language: zh-CN
+timezone: Asia/Shanghai
+
+url: https://username.github.io
+root: /
+permalink: :year/:month/:day/:title/
+permalink_defaults:
+
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+new_post_name: :year-:month-:day-:title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude:
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+highlight:
+  enable: true
+  line_number: false
+  auto_detect: false
+  tab_replace: "  "
+  wrap: true
+  hljs: false
+prismjs:
+  enable: false
+  preprocess: true
+  line_number: true
+  tab_replace: ""
+
+index_generator:
+  path: ""
+  per_page: 8
+  order_by: -date
+
+archive_generator:
+  enabled: true
+  per_page: 0
+  yearly: true
+  monthly: false
+  daily: false
+  order_by: -date
+
+category_generator:
+  per_page: 0
+  order_by: -date
+
+tag_generator:
+  per_page: 0
+  order_by: -date
+
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+  hub:
+  content: true
+  content_limit: 140
+  content_limit_delim: " "
+  order_by: -date
+  icon: /img/favicon.svg
+
+sitemap:
+  path: sitemap.xml
+  rel: false
+  tags: true
+  categories: true
+
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
+
+marked:
+  gfm: true
+  breaks: false
+  smartypants: false
+  modifyAnchors: 1
+  autolink: true
+  headerIds: true
+
+theme: paper
+
+# 部署方式二选一：
+# 1) GitHub Actions（推荐，见 .github/workflows/pages.yml），无需本段配置
+# 2) 本地 hexo deploy
+deploy:
+  type: ""

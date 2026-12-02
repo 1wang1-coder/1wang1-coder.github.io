@@ -1,0 +1,57 @@
+# 主题配置
+
+# 侧栏导航（改 label / path 即可；count 为 true 时显示该分类条目数量）
+nav:
+  - { label: 文章, path: /, key: home, count: posts }
+  - { label: 归档, path: /archives/, key: archive }
+  - { label: 分类, path: /categories/, key: categories, count: categories }
+  - { label: 标签, path: /tags/, key: tags, count: tags }
+  - { label: 短记, path: /essay/, key: essay, count: essays }
+  - { label: 相册, path: /album/, key: album, count: albums }
+  - { label: 友链, path: /link/, key: link }
+  - { label: 留言, path: /comments/, key: comments }
+  - { label: 关于, path: /about/, key: about }
+  - { label: 搜索, path: /search/, key: search }
+
+# 站点标识
+brand:
+  name: O_o
+  note: "( ˘ω˘ )"
+
+# 侧栏底部的「快速跳转」输入框：输入路径回车直达（沿用原站交互，改成了浅色样式）
+jump:
+  enable: true
+  placeholder: 输入 /about 回车
+
+# 页脚
+footer:
+  since: 2025
+  icp: ""            # 例如：京ICP备00000000号，留空则不显示
+  powered: true      # 显示 "Hexo · GitHub Pages"
+
+# 首页底部展示的短记条数
+home_essay_count: 3
+
+# 每页文章数（与 _config.yml 的 index_generator.per_page 保持一致）
+per_page: 8
+
+# 评论：giscus（基于 GitHub Discussions，静态站点也能用，无需自建服务端）
+# 开启步骤见 README：https://giscus.app 生成 repo_id / category_id 填到这里即可
+giscus:
+  enable: false
+  repo: your-name/your-repo
+  repo_id: ""
+  category: Announcements
+  category_id: ""
+  mapping: pathname
+  strict: 0
+  reactions_enabled: 1
+  emit_metadata: 0
+  input_position: top
+  lang: zh-CN
+
+# 文章目录抽屉
+toc:
+  enable: true
+
+# 主题强调色（可在 css 里覆盖 --accent）

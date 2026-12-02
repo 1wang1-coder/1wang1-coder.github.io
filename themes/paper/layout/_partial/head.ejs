@@ -1,0 +1,58 @@
+<%
+  var pageTitle = (!page.title || page.title === config.title)
+    ? config.title
+    : page.title + ' · ' + config.title;
+  var plain = function (html) {
+    return String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  };
+  var desc = page.description
+    || (page.layout === 'post' ? plain(page.content).substring(0, 140) : '')
+    || config.description
+    || '';
+  var canonical = full_url_for(String(page.path || '/').replace(/index\.html$/, ''));
+  var cover = page.cover ? full_url_for(page.cover) : '';
+  var isPost = page.layout === 'post';
+%>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= desc %>">
+  <meta name="author" content="<%= config.author %>">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="<%= canonical %>">
+  <link rel="icon" href="<%- url_for('/img/favicon.svg') %>" type="image/svg+xml">
+<% if (site.posts.length) { %>
+  <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%- full_url_for('/atom.xml') %>">
+<% } %>
+  <link rel="stylesheet" href="<%- url_for('/css/style.css') %>">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <meta property="og:type" content="<%= isPost ? 'article' : 'website' %>">
+  <meta property="og:title" content="<%= pageTitle %>">
+  <meta property="og:description" content="<%= desc %>">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta property="og:site_name" content="<%= config.title %>">
+  <meta property="og:locale" content="zh_CN">
+<% if (cover) { %>
+  <meta property="og:image" content="<%= cover %>">
+<% } %>
+  <meta name="twitter:card" content="<%= cover ? 'summary_large_image' : 'summary' %>">
+  <meta name="twitter:title" content="<%= pageTitle %>">
+  <meta name="twitter:description" content="<%= desc %>">
+<% if (isPost) { %>
+  <script type="application/ld+json">
+  <%- JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: page.title,
+    description: desc,
+    datePublished: page.date ? page.date.toISOString() : undefined,
+    dateModified: page.updated ? page.updated.toISOString() : (page.date ? page.date.toISOString() : undefined),
+    author: { '@type': 'Person', name: config.author },
+    mainEntityOfPage: canonical,
+    image: cover || undefined,
+    keywords: page.tags ? page.tags.map(function (t) { return t.name; }).join(',') : undefined
+  }) %>
+  </script>
+<% } %>

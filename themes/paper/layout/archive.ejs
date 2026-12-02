@@ -1,0 +1,41 @@
+<%
+  var posts = page.posts && page.posts.toArray ? page.posts.toArray() : (page.posts || []);
+  var isYear = Boolean(page.year);
+  var years = {};
+  posts.forEach(function (post) {
+    var y = date(post.date, 'YYYY');
+    (years[y] = years[y] || []).push(post);
+  });
+  var yearList = Object.keys(years).sort().reverse();
+  var heading = isYear ? page.year : '归档';
+  var note = isYear
+    ? '这一年写了 ' + posts.length + ' 篇。'
+    : '一共 ' + site.posts.length + ' 篇，按年份排好。点年份可以折起来。';
+%>
+<header class="page-head">
+  <p class="page-kicker">归档</p>
+  <h1><%= heading %></h1>
+  <p><%= note %></p>
+</header>
+
+<div class="years">
+<% if (!yearList.length) { %>
+  <p class="empty">还没有能翻的。写下的第一篇文章会出现在这里。</p>
+<% } %>
+<% yearList.forEach(function (year, index) { %>
+<%   if (isYear) { %>
+  <section class="year">
+    <%- partial('_partial/year-rows', { posts: years[year] }) %>
+  </section>
+<%   } else { %>
+  <details class="year"<%= index === 0 ? ' open' : '' %>>
+    <summary class="year-title">
+      <span class="year-num"><%= year %></span>
+      <span class="year-count"><%= years[year].length %> 篇</span>
+      <span class="year-caret" aria-hidden="true"></span>
+    </summary>
+    <%- partial('_partial/year-rows', { posts: years[year] }) %>
+  </details>
+<%   } %>
+<% }); %>
+</div>

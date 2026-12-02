@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 改成你自己的域名，否则搜索引擎读不到站点地图
+Sitemap: https://username.github.io/sitemap.xml

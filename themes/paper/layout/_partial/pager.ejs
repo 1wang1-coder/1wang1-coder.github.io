@@ -1,0 +1,15 @@
+<% if (page.total > 1) { %>
+<nav class="pager" aria-label="分页">
+<% if (page.prev) { %>
+  <a class="pager-link" href="<%- url_for(page.prev_link) %>" rel="prev">← 更新</a>
+<% } else { %>
+  <span class="pager-link is-off">← 更新</span>
+<% } %>
+  <span class="pager-now"><%= page.current %> / <%= page.total %></span>
+<% if (page.next) { %>
+  <a class="pager-link" href="<%- url_for(page.next_link) %>" rel="next">更早 →</a>
+<% } else { %>
+  <span class="pager-link is-off">更早 →</span>
+<% } %>
+</nav>
+<% } %>

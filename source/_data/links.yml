@@ -1,0 +1,10 @@
+# 友链：按组展示
+#
+# 格式：
+#   - group: 组名
+#     desc: 一句说明            # 可选
+#     items:
+#       - title: 站点名
+#         url: https://example.com
+#         desc: 一句话描述
+#         avatar: /images/a.png  # 可选，默认用 /img/avatar.svg

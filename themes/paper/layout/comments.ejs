@@ -1,0 +1,13 @@
+<header class="page-head">
+  <p class="page-kicker">说两句</p>
+  <h1><%= page.title %></h1>
+<% if (page.description) { %>
+  <p><%= page.description %></p>
+<% } %>
+</header>
+
+<div class="prose">
+  <%- page.content %>
+</div>
+
+<%- partial('_partial/comments') %>
