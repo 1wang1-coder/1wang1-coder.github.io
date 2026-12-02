@@ -5,5 +5,14 @@
 #     text: 一句话。           # 必填
 #     images:                 # 可选
 #       - /images/a.jpg
-#
-# 没有内容时保持为注释即可。
+
+- date: "2026-11-28"
+  text: "NovaCTF 热身题 Warm Warm Warm：flag 就放在官方 Discord 的某个频道里，翻了一遍频道列表就看到了。"
+  images:
+    - /images/nova-ctf-easy/discord-flag.png
+
+- date: "2026-11-28"
+  text: "The love for Chemistry：{56-27-7_53-16_9-92-7} 每个数字是原子序数，换成元素符号得到 Ba Co N I S F U N，读出 bacon is fun，flag 是 NVR{bacon_is_fun}。"
+
+- date: "2026-11-28"
+  text: "Roman：题面说用 C 罗穿过的球衣号码，查下来是 7、9、11、16、17、21、28，拿它们当位移量解凯撒，UCY{pxxm_uzm_jfe} 逐段位移后拼出 good_job_son。"

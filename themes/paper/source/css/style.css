@@ -1179,6 +1179,16 @@ figure.highlight pre br { display: none; }
   transition: transform 0.5s;
 }
 
+/* 单张图片铺满一行、保留原始比例，截图不会被裁成 4:3 */
+.note-imgs a:only-child { grid-column: 1 / -1; }
+
+.note-imgs a:only-child img {
+  aspect-ratio: auto;
+  max-height: 460px;
+  object-fit: contain;
+  background: var(--line-soft);
+}
+
 .note-imgs a:hover img { transform: scale(1.05); }
 
 /* ---------------- 相册 ---------------- */
