@@ -36,18 +36,17 @@ home_essay_count: 3
 per_page: 8
 
 # 评论：giscus（基于 GitHub Discussions，静态站点也能用，无需自建服务端）
-# 开启步骤见 README：https://giscus.app 生成 repo_id / category_id 填到这里即可
 giscus:
-  enable: false
-  repo: your-name/your-repo
-  repo_id: ""
+  enable: true
+  repo: 1wang1-coder/1wang1-coder.github.io
+  repo_id: R_kgDOWEAmoA
   category: Announcements
-  category_id: ""
+  category_id: DIC_kwDOWEAmoM4DMeob
   mapping: pathname
   strict: 0
   reactions_enabled: 1
   emit_metadata: 0
-  input_position: top
+  input_position: bottom
   lang: zh-CN
 
 # 文章目录抽屉
