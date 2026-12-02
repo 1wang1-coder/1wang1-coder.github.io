@@ -84,7 +84,7 @@ function deriveDescription(text) {
 
   if (!paragraph) return "";
   const plain = paragraph
-    .replace(/[#>*`_~\-\[\]()]/g, "")
+    .replace(/[#>*`_~\[\]()]/g, "")
     .replace(/\s+/g, " ")
     .trim();
   return plain.length > 90 ? plain.slice(0, 90) + "…" : plain;

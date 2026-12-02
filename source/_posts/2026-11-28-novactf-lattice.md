@@ -3,7 +3,7 @@ title: "NovaCTF_Lattice 题解"
 date: 2026-11-28 13:19
 categories: "CTF"
 tags: ["NovaCTF", "Crypto", "格密码", "Writeup"]
-description: "题目名 NVR THE LATTICE SECRET，分类 Crypto，难度 MediumHard，作者给的提示技术是 LLL / Subset Sum。"
+description: "题目名 NVR THE LATTICE SECRET，分类 Crypto，难度 Medium-Hard，作者给的提示技术是 LLL / Subset Sum。"
 ---
 ## 原题
 
