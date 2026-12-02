@@ -10,7 +10,6 @@ nav:
   - { label: 相册, path: /album/, key: album, count: albums }
   - { label: 友链, path: /link/, key: link }
   - { label: 留言, path: /comments/, key: comments }
-  - { label: 关于, path: /about/, key: about }
   - { label: 搜索, path: /search/, key: search }
 
 # 站点标识
@@ -21,11 +20,12 @@ brand:
 # 侧栏底部的「快速跳转」输入框：输入路径回车直达（沿用原站交互，改成了浅色样式）
 jump:
   enable: true
-  placeholder: 输入 /about 回车
+  placeholder: 输入 /archives 回车
 
 # 页脚
 footer:
   since: 2025
+  github: https://github.com/1wang1-coder   # 联系方式：GitHub 主页
   icp: ""            # 例如：京ICP备00000000号，留空则不显示
   powered: true      # 显示 "Hexo · GitHub Pages"
 

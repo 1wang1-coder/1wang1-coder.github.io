@@ -31,7 +31,7 @@
 | 代码复制 | 运行时注入工具栏，Clipboard API + 降级方案 |
 | 阅读时长 | 构建时按字数估算 |
 | 上下篇 | 文章底部双栏导航 |
-| 侧栏「假终端」路径跳转 | 保留为「快速跳转」输入框，输入 `/about` 回车直达 |
+| 侧栏「假终端」路径跳转 | 保留为「快速跳转」输入框，输入 `/archives` 回车直达 |
 | 自建 Waline 评论 | 换成 **giscus**（GitHub Discussions，静态站不需要后端） |
 | Cloudflare 统计 | 不内置，避免引入第三方脚本；需要时自行加 |
 | 鼠标拖尾 / 扫描线 / 网格背景 | 去掉；背景换成几乎察觉不到移动的细纹与色晕（`img/flow.svg` + 两层 CSS 动画） |
@@ -219,7 +219,7 @@ giscus:
 │   ├── _posts/                 # 文章（初始为空）
 │   ├── _data/                  # essays / albums / links（初始为注释模板）
 │   ├── images/                 # 你自己的图片放这里（可选，需自建）
-│   ├── about|essay|album|link|comments|search/index.md
+│   ├── essay|album|link|comments|search/index.md
 │   ├── categories|tags/index.md
 │   ├── 404.md
 │   └── robots.txt

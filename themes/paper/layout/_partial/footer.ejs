@@ -1,6 +1,10 @@
 <footer class="foot">
   <p>
     <span>© <%= theme.footer.since %>–<%= date(new Date(), 'YYYY') %> <%= config.author %></span>
+<% if (theme.footer.github) { %>
+    <span class="foot-sep">·</span>
+    <a href="<%= theme.footer.github %>" target="_blank" rel="noopener noreferrer">GitHub</a>
+<% } %>
 <% if (theme.footer.powered) { %>
     <span class="foot-sep">·</span>
     <span>Hexo &amp; GitHub Pages</span>
