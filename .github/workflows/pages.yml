@@ -30,11 +30,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Warn about placeholder config
-        run: |
-          if grep -q "username.github.io" _config.yml; then
-            echo "::warning::_config.yml 里的 url 还是占位值，记得改成你自己的地址"
-          fi
+      - name: Resolve site url from repository name
+        run: node scripts/site-url.js
 
       - name: Build
         run: npx hexo generate

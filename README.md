@@ -85,54 +85,44 @@ npx hexo clean && npx hexo generate   # 产物在 public/
 
 ### 1. 建仓库
 
-两种都可以：
+在 GitHub 上新建一个 **Public** 仓库，两种都行：
 
-| 仓库名 | 访问地址 | `_config.yml` 配置 |
-| --- | --- | --- |
-| `你的名字.github.io` | `https://你的名字.github.io/` | `url: https://你的名字.github.io`、`root: /` |
-| 任意名字（如 `blog`） | `https://你的名字.github.io/blog/` | `url: https://你的名字.github.io/blog`、`root: /blog/` |
+| 仓库名 | 最终地址 |
+| --- | --- |
+| `你的名字.github.io` | `https://你的名字.github.io/` |
+| 任意名字（如 `blog`） | `https://你的名字.github.io/blog/` |
 
-> `root` 写错的表现是：页面能打开，但 CSS/JS 全部 404，页面没有样式。
+**`url` 和 `root` 不用手改**：`.github/workflows/pages.yml` 会在构建前跑 `scripts/site-url.js`，按仓库名自动算好（用户主页仓库用 `/`，其它仓库用 `/仓库名/`），本地预览仍是 `/`。
 
-### 2. 改配置
-
-`_config.yml` 里至少改这几项：
+站名、作者这些还是要改的：
 
 ```yaml
-title: 你的站名
+# _config.yml
+title: O_o
 author: 你的名字
-url: https://你的名字.github.io
-root: /
 ```
 
-`themes/paper/_config.yml` 里改侧栏标识：
-
 ```yaml
+# themes/paper/_config.yml
 brand:
   name: O_o
   note: "( ˘ω˘ )"
 ```
 
-`source/robots.txt` 里的 `Sitemap:` 也换成你的域名。
+`source/robots.txt` 里的 `Sitemap:` 换成部署后的域名。
 
-### 3. 推送
+### 2. 推送
 
 ```bash
-git init
-git add .
-git commit -m "init blog"
-git branch -M main
-git remote add origin https://github.com/你的名字/你的名字.github.io.git
+git remote add origin https://github.com/你的名字/仓库名.git
 git push -u origin main
 ```
 
-`.github/workflows/pages.yml` 已经写好，push 后自动构建。
-
-### 4. 打开 Pages
+### 3. 打开 Pages
 
 仓库 **Settings → Pages → Source** 选 **GitHub Actions**。第一次部署约 1 分钟，之后每次 push 都会自动更新。
 
-仓库必须是 **Public**（免费账号下私有仓库不能开 Pages）。
+> 仓库必须是 **Public**（免费账号下私有仓库不能开 Pages）。
 
 ---
 
