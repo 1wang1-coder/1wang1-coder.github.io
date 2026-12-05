@@ -2,7 +2,7 @@
 title: "Misc 金三胖"
 date: 2026-12-05 14:33
 categories: "CTF"
-tags: ["Misc", "GIF", "图片隐写", "Writeup"]
+tags: ["新手", "Misc", "GIF", "图片隐写", "Writeup"]
 description: "一张会夹带 flag 的 gif：用 convert 拆帧，三张图拼出 flag{he11ohongke}。"
 ---
 
